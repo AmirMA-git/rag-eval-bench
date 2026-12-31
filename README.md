@@ -25,12 +25,22 @@ Iterating on chunk sizes, embeddings, and retrieval heuristics without determini
 | **NDCG@K** | Normalized Discounted Cumulative Gain rewarding relevant documents ranked higher in the context window. |
 | **Groundedness Score** | Lexical faithfulness ratio measuring how well generated answer claims overlap retrieved evidence. |
 
+## CLI Benchmark Preview
+
+<p align="center">
+  <img src="docs/cli-preview.svg" alt="RAG Eval Bench CLI Output" width="100%" />
+</p>
+
 ## Quick Start
 
 ```bash
 git clone https://github.com/AmirMA-git/rag-eval-bench.git
 cd rag-eval-bench
 
+# Run local BM25 + groundedness benchmark on sample dataset
+python3 rag_eval.py --dataset samples/eval_dataset.json --k 3
+
+# Run unit tests
 python3 -m unittest discover -s tests -v
 ```
 

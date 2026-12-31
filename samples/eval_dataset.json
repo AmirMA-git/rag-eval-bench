@@ -1,0 +1,28 @@
+{
+  "corpus": {
+    "doc-ics-modbus": "Modbus TCP uses port 502 with MBAP headers while Siemens S7comm communicates over ISO-on-TCP RFC 1006 port 102.",
+    "doc-cis-linux": "Enterprise Linux hardening disables direct root SSH logins, enforces key authentication, enables ASLR level 2, and requires nftables or firewalld.",
+    "doc-ha-nginx": "Atomic Nginx blue green cutover validates the candidate healthz endpoint before swapping the active upstream symlink and reloading gracefully.",
+    "doc-hmac-warranty": "Cryptographic anti-counterfeit warranty labels sign SKU batch serials with HMAC-SHA256 and verify signatures using constant-time hash_equals."
+  },
+  "queries": [
+    {
+      "id": "Q-001",
+      "query": "Which ports do Modbus TCP and Siemens S7comm use?",
+      "relevant": ["doc-ics-modbus"],
+      "answer": "Modbus TCP uses port 502 and Siemens S7comm uses RFC 1006 port 102."
+    },
+    {
+      "id": "Q-002",
+      "query": "How does atomic Nginx blue green cutover prevent downtime?",
+      "relevant": ["doc-ha-nginx"],
+      "answer": "Atomic Nginx blue green cutover validates healthz before swapping the active upstream symlink and reloading gracefully."
+    },
+    {
+      "id": "Q-003",
+      "query": "How are anti-counterfeit warranty serials signed and verified?",
+      "relevant": ["doc-hmac-warranty"],
+      "answer": "Anti-counterfeit warranty labels sign SKU batch serials with HMAC-SHA256 and verify signatures using constant-time hash_equals."
+    }
+  ]
+}
