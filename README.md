@@ -8,22 +8,22 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-B66D77?style=flat-square" alt="MIT License" /></a>
 </p>
 
-**Local-first, zero-dependency RAG retrieval and groundedness evaluation suite implementing Okapi BM25 ranking, Precision@K, Recall@K, MRR, NDCG@K, and answer faithfulness scoring for CI regression testing.**
+Offline, stdlib-only RAG retrieval and groundedness benchmark computing Okapi BM25 ranking, Precision@K, Recall@K, MRR, NDCG@K, and lexical faithfulness for CI regression gating.
 
 ---
 
-## Overview & Motivation
+## Background
 
-Iterating on chunk sizes, embeddings, and retrieval heuristics without deterministic offline benchmarks makes RAG quality regressions invisible until production. `rag-eval-bench` runs completely locally with zero external API keys or ML framework bloat, enabling fast CI checks on every retrieval pipeline change.
+Changing chunk sizes, tokenization, or retrieval heuristics without a repeatable offline benchmark lets ranking regressions slip straight into production. `rag-eval-bench` runs locally with no external API keys or heavy ML dependencies and fails CI (`exit 2`) if Mean Reciprocal Rank drops below `--min-mrr`.
 
-## Metrics Computed
+## Metrics
 
 | Metric | Definition |
 | :--- | :--- |
-| **Precision@K / Recall@K** | Fraction of top-K retrieved chunks that are relevant and fraction of all relevant chunks recovered. |
-| **MRR (Mean Reciprocal Rank)** | Inverse rank of the first relevant retrieved document. |
-| **NDCG@K** | Normalized Discounted Cumulative Gain rewarding relevant documents ranked higher in the context window. |
-| **Groundedness Score** | Lexical faithfulness ratio measuring how well generated answer claims overlap retrieved evidence. |
+| `Precision@K` / `Recall@K` | Share of top-K retrieved chunks that are relevant, and share of all relevant chunks recovered. |
+| `MRR` | Inverse rank of the first relevant document in the returned list. |
+| `NDCG@K` | Discounted cumulative gain normalized against the ideal top-K ranking. |
+| `Groundedness` | Token overlap ratio between generated answer terms and retrieved context passages. |
 
 ## CLI Benchmark Preview
 
@@ -37,13 +37,15 @@ Iterating on chunk sizes, embeddings, and retrieval heuristics without determini
 git clone https://github.com/AmirMA-git/rag-eval-bench.git
 cd rag-eval-bench
 
-# Run local BM25 + groundedness benchmark on sample dataset
-python3 rag_eval.py --dataset samples/eval_dataset.json --k 3
+# Run benchmark against sample dataset
+python3 rag_eval.py --dataset samples/eval_dataset.json --k 3 --min-mrr 0.70
 
 # Run unit tests
 python3 -m unittest discover -s tests -v
 ```
 
+PEP 621 packaging (`pip install .` exposing `rag-eval`) is included in `pyproject.toml`.
+
 ## License
 
-Released under the [MIT License](LICENSE). Maintained by [Amir M. Alimadadi](https://am-alimadadi.com).
+MIT License. See [LICENSE](LICENSE). Maintained by [Amir M. Alimadadi](https://am-alimadadi.com).
